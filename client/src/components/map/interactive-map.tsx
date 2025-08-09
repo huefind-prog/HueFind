@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Business } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Plus, Minus, Crosshair } from "lucide-react";
@@ -18,6 +18,8 @@ export default function InteractiveMap({
 }: InteractiveMapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
+  const [mapError, setMapError] = useState(false);
+  const containerIdRef = useRef(`map-container-${Date.now()}-${Math.random()}`);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -48,7 +50,13 @@ export default function InteractiveMap({
       if (!mapRef.current) return;
       
       try {
+        // Set unique ID to prevent container reuse
+        if (mapRef.current) {
+          mapRef.current.id = containerIdRef.current;
+        }
+        
         const map = L.map(mapRef.current).setView([40.7589, -73.9851], 13);
+        setMapError(false);
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
@@ -94,6 +102,7 @@ export default function InteractiveMap({
       });
       } catch (error) {
         console.error('Map initialization error:', error);
+        setMapError(true);
       }
     };
 
