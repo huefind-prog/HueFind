@@ -21,6 +21,7 @@ export default function PersonalizedHeader({
   const [brandSettings, setBrandSettings] = useState<BrandSettingsType>({
     appName: "HUEFIND",
     logoUrl: "/attached_assets/HF small_1754779863722.png",
+    backgroundUrl: "/attached_assets/huebackground_1754780319324.png",
     primaryColor: "#8B4513",
     secondaryColor: "#D2691E", 
     userName: "Business Owner",
@@ -31,9 +32,14 @@ export default function PersonalizedHeader({
     setBrandSettings(newSettings);
     setShowSettings(false);
     
-    // Apply colors to CSS variables
+    // Apply colors and background to CSS variables
     document.documentElement.style.setProperty('--primary-color', newSettings.primaryColor);
     document.documentElement.style.setProperty('--secondary-color', newSettings.secondaryColor);
+    
+    // Update background image dynamically
+    if (newSettings.backgroundUrl) {
+      document.documentElement.style.setProperty('--background-image', `url('${newSettings.backgroundUrl}')`);
+    }
   };
 
   if (showSettings) {

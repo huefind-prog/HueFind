@@ -127,3 +127,22 @@
   background: transparent !important;
   border: none !important;
 }
+
+/* Custom background styling */
+.app-background {
+  background-image: url('/attached_assets/huebackground_1754780319324.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Overlay for better readability */
+.app-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  backdrop-filter: blur(1px);
+}

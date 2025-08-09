@@ -13,6 +13,7 @@ interface BrandSettingsProps {
 export interface BrandSettings {
   appName: string;
   logoUrl: string;
+  backgroundUrl: string;
   primaryColor: string;
   secondaryColor: string;
   userName: string;
@@ -26,12 +27,16 @@ export default function BrandSettings({ onUpdate, currentSettings }: BrandSettin
     onUpdate(settings);
   };
 
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>, type: 'logo' | 'background') => {
     const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setSettings({ ...settings, logoUrl: e.target?.result as string });
+        if (type === 'logo') {
+          setSettings({ ...settings, logoUrl: e.target?.result as string });
+        } else {
+          setSettings({ ...settings, backgroundUrl: e.target?.result as string });
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -91,7 +96,36 @@ export default function BrandSettings({ onUpdate, currentSettings }: BrandSettin
                   id="logoUpload"
                   type="file"
                   accept="image/*"
-                  onChange={handleImageUpload}
+                  onChange={(e) => handleImageUpload(e, 'logo')}
+                  className="hidden"
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="backgroundUpload">Background Image</Label>
+              <div className="flex items-center space-x-3">
+                {settings.backgroundUrl && (
+                  <img 
+                    src={settings.backgroundUrl} 
+                    alt="Background preview" 
+                    className="w-16 h-12 object-cover border rounded"
+                  />
+                )}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => document.getElementById('backgroundUpload')?.click()}
+                  data-testid="button-upload-background"
+                >
+                  <Upload className="mr-2" size={16} />
+                  Upload Background
+                </Button>
+                <input
+                  id="backgroundUpload"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e, 'background')}
                   className="hidden"
                 />
               </div>

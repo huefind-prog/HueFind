@@ -50,7 +50,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-light">
+    <div className="min-h-screen app-background">
+      <div className="min-h-screen app-overlay">
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -220,6 +221,7 @@ export default function Home() {
             <span className="text-xs">Profile</span>
           </Button>
         </div>
+      </div>
       </div>
     </div>
   );
