@@ -34,12 +34,21 @@ export default function InteractiveMap({
         shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
       });
 
+      // Cleanup existing map instance
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+
+      // Clear the container
+      if (mapRef.current) {
+        mapRef.current.innerHTML = '';
       }
 
       if (!mapRef.current) return;
-      const map = L.map(mapRef.current).setView([40.7589, -73.9851], 13);
+      
+      try {
+        const map = L.map(mapRef.current).setView([40.7589, -73.9851], 13);
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors',
@@ -83,6 +92,9 @@ export default function InteractiveMap({
           </div>
         `);
       });
+      } catch (error) {
+        console.error('Map initialization error:', error);
+      }
     };
 
     initMap();
@@ -90,6 +102,7 @@ export default function InteractiveMap({
     return () => {
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
       }
     };
   }, [businesses, userLocation, onBusinessSelect]);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import InteractiveMap from "@/components/map/interactive-map";
+import SimpleMap from "@/components/map/simple-map";
 import BusinessList from "@/components/business/business-list";
 import BusinessDetailModal from "@/components/business/business-detail-modal";
 import ChatInterface from "@/components/chat/chat-interface";
@@ -126,7 +126,7 @@ export default function Home() {
       <div className="flex flex-col lg:flex-row h-[calc(100vh-64px)]">
         {/* Map Section */}
         <div className="lg:flex-1 h-64 lg:h-full">
-          <InteractiveMap 
+          <SimpleMap 
             businesses={businesses}
             userLocation={location}
             onBusinessSelect={handleBusinessSelect}
