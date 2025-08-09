@@ -5,6 +5,7 @@ import BusinessList from "@/components/business/business-list";
 import BusinessDetailModal from "@/components/business/business-detail-modal";
 import ChatInterface from "@/components/chat/chat-interface";
 import ProximityNotification from "@/components/notifications/proximity-notification";
+import PersonalizedHeader from "@/components/branding/personalized-header";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -57,9 +58,12 @@ export default function Home() {
             {/* Logo */}
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <Store className="text-white text-sm" size={16} />
-                </div>
+                <img 
+                  src="/attached_assets/HF small_1754779863722.png" 
+                  alt="HUEFIND Logo"
+                  className="w-8 h-8 object-contain"
+                  data-testid="app-logo"
+                />
                 <h1 className="ml-2 text-xl font-bold text-neutral-dark">HUEFIND</h1>
               </div>
             </div>
