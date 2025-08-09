@@ -60,7 +60,7 @@ export default function Home() {
                 <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                   <Store className="text-white text-sm" size={16} />
                 </div>
-                <h1 className="ml-2 text-xl font-bold text-neutral-dark">LocalConnect</h1>
+                <h1 className="ml-2 text-xl font-bold text-neutral-dark">HUEFIND</h1>
               </div>
             </div>
 
@@ -106,7 +106,6 @@ export default function Home() {
           </div>
         </div>
       </header>
-
       {/* Mobile Search Bar */}
       <div className="md:hidden bg-white border-b border-gray-200 px-4 py-3">
         <div className="relative">
@@ -121,7 +120,6 @@ export default function Home() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-medium" size={16} />
         </div>
       </div>
-
       {/* Main Content */}
       <div className="flex flex-col lg:flex-row h-[calc(100vh-64px)]">
         {/* Google Maps Section */}
@@ -170,7 +168,6 @@ export default function Home() {
           />
         </div>
       </div>
-
       {/* Business Detail Modal */}
       {selectedBusiness && (
         <BusinessDetailModal
@@ -179,13 +176,11 @@ export default function Home() {
           onClose={() => setSelectedBusiness(null)}
         />
       )}
-
       {/* Chat Interface */}
       <ChatInterface 
         isOpen={isChatOpen}
         onClose={() => setIsChatOpen(false)}
       />
-
       {/* Proximity Notification */}
       {showNotification && notificationBusiness && (
         <ProximityNotification
@@ -197,7 +192,6 @@ export default function Home() {
           }}
         />
       )}
-
       {/* Mobile Bottom Navigation */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-30">
         <div className="grid grid-cols-4 py-2">
