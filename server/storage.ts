@@ -112,17 +112,7 @@ export class MemStorage implements IStorage {
     // Create businesses
     sampleBusinesses.forEach(business => {
       const id = randomUUID();
-      const newBusiness: Business = { 
-        ...business, 
-        id, 
-        createdAt: new Date(),
-        description: business.description || null,
-        phone: business.phone || null,
-        website: business.website || null,
-        hours: business.hours || null,
-        imageUrl: business.imageUrl || null,
-        isActive: business.isActive ?? true
-      };
+      const newBusiness: Business = { ...business, id, createdAt: new Date() };
       this.businesses.set(id, newBusiness);
     });
   }
