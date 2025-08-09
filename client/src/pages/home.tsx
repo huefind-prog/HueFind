@@ -52,65 +52,13 @@ export default function Home() {
   return (
     <div className="min-h-screen app-background">
       <div className="min-h-screen app-overlay">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <div className="flex items-center">
-              <div className="flex-shrink-0 flex items-center">
-                <img 
-                  src="/attached_assets/HF small_1754779863722.png" 
-                  alt="HUEFIND Logo"
-                  className="w-8 h-8 object-contain"
-                  data-testid="app-logo"
-                />
-                <h1 className="ml-2 text-xl font-bold text-neutral-dark">HUEFIND</h1>
-              </div>
-            </div>
-
-            {/* Search Bar (Desktop) */}
-            <div className="hidden md:flex flex-1 max-w-lg mx-8">
-              <div className="relative w-full">
-                <Input
-                  type="text"
-                  placeholder="Search businesses, categories..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                  data-testid="search-input"
-                />
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-medium" size={16} />
-              </div>
-            </div>
-
-            {/* User Menu */}
-            <div className="flex items-center space-x-4">
-              <Button 
-                variant="ghost" 
-                size="sm"
-                className="p-2 text-neutral-medium hover:text-neutral-dark relative"
-                data-testid="button-notifications"
-              >
-                <Bell size={18} />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-accent rounded-full"></span>
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                className="p-2 text-neutral-medium hover:text-neutral-dark"
-                onClick={() => setIsChatOpen(!isChatOpen)}
-                data-testid="button-chat"
-              >
-                <MessageCircle size={18} />
-              </Button>
-              <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
-                <span className="text-white text-sm font-semibold">JD</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+      {/* Personalized Header */}
+      <PersonalizedHeader 
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onChatToggle={() => setIsChatOpen(!isChatOpen)}
+        isChatOpen={isChatOpen}
+      />
       {/* Mobile Search Bar */}
       <div className="md:hidden bg-white border-b border-gray-200 px-4 py-3">
         <div className="relative">
