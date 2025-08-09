@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import HybridMap from "@/components/map/hybrid-map";
+import GoogleMap from "@/components/map/google-map";
 import BusinessList from "@/components/business/business-list";
 import BusinessDetailModal from "@/components/business/business-detail-modal";
 import ChatInterface from "@/components/chat/chat-interface";
@@ -124,9 +124,9 @@ export default function Home() {
 
       {/* Main Content */}
       <div className="flex flex-col lg:flex-row h-[calc(100vh-64px)]">
-        {/* Interactive Map Section */}
+        {/* Google Maps Section */}
         <div className="lg:flex-1 h-64 lg:h-full">
-          <HybridMap 
+          <GoogleMap 
             businesses={businesses}
             userLocation={location}
             onBusinessSelect={handleBusinessSelect}
