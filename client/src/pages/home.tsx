@@ -22,7 +22,7 @@ export default function Home() {
 
   const { location } = useGeolocation();
 
-  const { data: businesses = [], isLoading } = useQuery({
+  const { data: businesses = [], isLoading } = useQuery<Business[]>({
     queryKey: ['/api/businesses', searchQuery, selectedCategory, location?.latitude, location?.longitude],
     enabled: true,
   });

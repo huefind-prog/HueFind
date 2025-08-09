@@ -38,6 +38,7 @@ export default function InteractiveMap({
         mapInstanceRef.current.remove();
       }
 
+      if (!mapRef.current) return;
       const map = L.map(mapRef.current).setView([40.7589, -73.9851], 13);
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
